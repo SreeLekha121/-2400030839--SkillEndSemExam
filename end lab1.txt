@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title> Portal</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background: skyblue; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            text-align: center;
+            width: 60%;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: red; /*  Heading in red */
+        }
+        .box { 
+            border: 2px solid #007bff; 
+            padding: 20px; 
+            border-radius: 8px; 
+            margin-bottom: 20px; 
+        }
+        input { 
+            padding: 10px; 
+            width: 70%; 
+            margin-top: 10px;
+        }
+        button { 
+            padding: 10px 15px; 
+            margin-top: 15px; 
+            cursor: pointer; 
+            background: #007bff; 
+            color: white; 
+            border: none; 
+            border-radius: 5px;
+        }
+        #output { 
+            margin-top: 20px; 
+            padding: 15px; 
+            background: #e9f7ff; 
+            border-radius: 5px; 
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1> Portal</h1>
+
+    <p> portal includes:</p>
+    <ul style="list-style:none; padding:0;">
+        <li>Course Registration functionality</li>
+        <li>Event Calendar functionality</li>
+    </ul>
+
+    <!-- Course Registration -->
+    <div class="box">
+        <h2>Course Registration</h2>
+        <input id="studentName" placeholder="Student Name"><br>
+        <input id="courseName" placeholder="Course Name"><br>
+        <button onclick="registerCourse()">Register Course</button>
+    </div>
+
+    <!-- Event Calendar -->
+    <div class="box">
+        <h2>Event Calendar</h2>
+        <input id="eventTitle" placeholder="Event Title"><br>
+        <input id="eventDate" type="date"><br>
+        <button onclick="addEvent()">Add Event</button>
+    </div>
+
+    <div id="output">Output will appear here…</div>
+</div>
+
+<script>
+// Course Registration Feature
+function registerCourse() {
+    let student = document.getElementById("studentName").value;
+    let course = document.getElementById("courseName").value;
+
+    if (!student || !course) {
+        document.getElementById("output").innerHTML = "Please enter all fields.";
+        return;
+    }
+
+    document.getElementById("output").innerHTML = 
+        `${student} has successfully registered for ${course}.`;
+}
+
+// Event Calendar Feature
+function addEvent() {
+    let title = document.getElementById("eventTitle").value;
+    let date = document.getElementById("eventDate").value;
+
+    if (!title || !date) {
+        document.getElementById("output").innerHTML = "Please enter event name and date.";
+        return;
+    }
+
+    document.getElementById("output").innerHTML = 
+        `Event '${title}' scheduled for ${date}.`;
+}
+</script>
+
+</body>
+</html>
